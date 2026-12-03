@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" rx="24" fill="#181818"/>
+  <polyline points="48,220 112,185 176,195 240,130 304,95 352,72" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="185" r="6" fill="#ffffff"/>
+  <circle cx="240" cy="130" r="6" fill="#ffffff"/>
+  <circle cx="352" cy="72" r="6" fill="#ffffff"/>
+  <text x="48" y="54" font-family="Poppins, Arial, sans-serif" font-size="18" font-weight="600" fill="#ffffff">ROC-AUC 0.8421</text>
+  <text x="48" y="264" font-family="Poppins, Arial, sans-serif" font-size="14" fill="#aaaaaa">XGBoost · MLflow · FastAPI · Docker</text>
+</svg>

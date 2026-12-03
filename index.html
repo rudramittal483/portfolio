@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rudra Mittal | Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="mediaqueries.css" />
+  </head>
+  <body>
+    <!-- Desktop Navigation -->
+    <nav id="desktop-nav">
+      <div class="logo">Rudra Mittal</div>
+      <div>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Mobile Hamburger Navigation -->
+    <nav id="hamburger-nav">
+      <div class="logo">Rudra Mittal</div>
+      <div class="hamburger-menu">
+        <div class="hamburger-icon" onclick="toggleMenu()" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="menu-links">
+          <li><a href="#about" onclick="toggleMenu()">About</a></li>
+          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
+          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
+          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Profile / Hero Section -->
+    <section id="profile">
+      <div class="section__pic-container">
+        <img
+          src="assets/my photo liinkedin.PNG"
+          alt="Rudra Mittal profile picture"
+          class="profile-pic"
+        />
+      </div>
+      <div class="section__text">
+        <p class="section__text__p1">Hello, I'm</p>
+        <h1 class="title">Rudra Mittal</h1>
+        <p class="section__text__p2">Data Science &amp; ML Engineer</p>
+        <div class="btn-container">
+          <button class="btn btn-color-2" onclick="openCvModal()">
+            Download CV
+          </button>
+          <button class="btn btn-color-1" onclick="location.href='./#contact'">
+            Contact Info
+          </button>
+        </div>
+        <div id="socials-container">
+          <img
+            src="./assets/linkedin.svg"
+            alt="My LinkedIn profile"
+            class="icon"
+            onclick="window.open('https://www.linkedin.com/in/rudramittal', '_blank')"
+          />
+          <img
+            src="./assets/github.svg"
+            alt="My GitHub profile"
+            class="icon"
+            onclick="window.open('https://github.com/rudramittal483', '_blank')"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <p class="section__text__p1">Get To Know More</p>
+      <h1 class="title">About Me</h1>
+      <div class="section-container">
+        <div class="section__pic-container">
+          <img
+            src="./assets/about-pic.svg"
+            alt="Rudra Mittal workspace illustration"
+            class="about-pic"
+          />
+        </div>
+        <div class="about-details-container">
+          <div class="about-containers">
+            <div class="details-container">
+              <img
+                src="./assets/experience.svg"
+                alt="Experience icon"
+                class="icon"
+              />
+              <h3>Experience</h3>
+              <p>Machine Learning Intern<br />Unified Mentor Pvt. Ltd. (India)</p>
+            </div>
+            <div class="details-container">
+              <img
+                src="./assets/education.svg"
+                alt="Education icon"
+                class="icon"
+              />
+              <h3>Education</h3>
+              <p>BSc Computer Science (Final Year)<br />De Montfort University, Dubai</p>
+            </div>
+          </div>
+          <div class="text-container">
+            <p>
+              Final-year Computer Science student focused on building end-to-end
+              machine learning and data engineering systems—from exploratory
+              modeling and SQL/PySpark analytics to containerized FastAPI
+              services with automated CI/CD and drift monitoring. Passionate
+              about clean architecture, practical problem-solving, and shipping
+              reliable data products.
+            </p>
+          </div>
+        </div>
+      </div>
+      <img
+        src="./assets/arrow.svg"
+        alt="Arrow icon"
+        class="icon arrow"
+        onclick="location.href='./#experience'"
+      />
+    </section>
+
+    <!-- Experience / Skills Section -->
+    <section id="experience">
+      <p class="section__text__p1">Explore My</p>
+      <h1 class="title">Experience</h1>
+      <div class="experience-details-container">
+        <div class="about-containers">
+          <div class="details-container">
+            <h2 class="experience-sub-title">Machine Learning &amp; Data</h2>
+            <div class="article-container">
+              <article>
+                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
+                <div>
+                  <h3>Python</h3>
+                  <p>Experienced</p>
+                </div>
+              </article>
+              <article>
+                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
+                <div>
+                  <h3>Scikit-learn</h3>
+                  <p>Experienced</p>
+                </div>
+              </article>
+              <article>
+                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
+                <div>
+                  <h3>XGBoost</h3>
+                  <p>Experienced</p>
+                </div>
+              </article>
+              <article>
+                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
+                <div>
+                  <h3>SQL &amp; SQLite</h3>
+                  <p>Experienced</p>
+                </div>
+              </article>
+              <article>
+                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
+                <div>
+                  <h3>PySpark</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+              <article>
+                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
+                <div>
+                  <h3>MLflow &amp; DVC</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="details-container">
+            <h2 class="experience-sub-title">MLOps &amp; Engineering</h2>
+            <div class="article-container">
+              <article>
+                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
+                <div>
+                  <h3>FastAPI</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+              <article>
+                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
+                <div>
+                  <h3>Docker</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+              <article>
+                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
+                <div>
+                  <h3>GitHub Actions</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+              <article>
+                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
+                <div>
+                  <h3>Evidently AI</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+              <article>
+                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
+                <div>
+                  <h3>C# / ASP.NET</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+              <article>
+                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
+                <div>
+                  <h3>Git &amp; Azure SQL</h3>
+                  <p>Intermediate</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+      <img
+        src="./assets/arrow.svg"
+        alt="Arrow icon"
+        class="icon arrow"
+        onclick="location.href='./#projects'"
+      />
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <p class="section__text__p1">Browse My Recent</p>
+      <h1 class="title">Projects</h1>
+      <div class="experience-details-container">
+        <div class="about-containers">
+          <div class="details-container color-container">
+            <div class="article-container">
+              <img
+                src="./assets/project-1.svg"
+                alt="Customer Churn MLOps Pipeline"
+                class="project-img"
+              />
+            </div>
+            <h2 class="experience-sub-title project-title">Churn MLOps Pipeline</h2>
+            <div class="btn-container">
+              <button
+                class="btn btn-color-2 project-btn"
+                onclick="window.open('https://github.com/rudramittal483/churn-mlops-pipeline', '_blank')"
+              >
+                GitHub
+              </button>
+              <button
+                class="btn btn-color-2 project-btn"
+                onclick="openProjectModal('churn')"
+              >
+                Details
+              </button>
+            </div>
+          </div>
+
+          <div class="details-container color-container">
+            <div class="article-container">
+              <img
+                src="./assets/project-2.svg"
+                alt="Car Price Predictor"
+                class="project-img"
+              />
+            </div>
+            <h2 class="experience-sub-title project-title">Car Price Predictor</h2>
+            <div class="btn-container">
+              <button
+                class="btn btn-color-2 project-btn"
+                onclick="window.open('https://github.com/rudramittal483/Car-Price-Predictor', '_blank')"
+              >
+                GitHub
+              </button>
+              <button
+                class="btn btn-color-2 project-btn"
+                onclick="openProjectModal('car')"
+              >
+                Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <img
+        src="./assets/arrow.svg"
+        alt="Arrow icon"
+        class="icon arrow"
+        onclick="location.href='./#contact'"
+      />
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <p class="section__text__p1">Get in Touch</p>
+      <h1 class="title">Contact Me</h1>
+      <div class="contact-info-upper-container">
+        <div class="contact-info-container">
+          <img
+            src="./assets/email.svg"
+            alt="Email icon"
+            class="icon contact-icon email-icon"
+          />
+          <p><a href="mailto:rudralinkedin67@gmail.com">rudralinkedin67@gmail.com</a></p>
+        </div>
+        <div class="contact-info-container">
+          <img
+            src="./assets/linkedin.svg"
+            alt="LinkedIn icon"
+            class="icon contact-icon"
+          />
+          <p><a href="https://www.linkedin.com/in/rudramittal" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <nav>
+        <div class="nav-links-container">
+          <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+      <p>Copyright &#169; 2026 Rudra Mittal. All Rights Reserved.</p>
+    </footer>
+
+    <!-- CV Preview Modal -->
+    <div id="cv-modal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'cv-modal')">
+      <div class="modal-card">
+        <button class="modal-close" onclick="closeModal('cv-modal')" aria-label="Close modal">&times;</button>
+        <h2 class="modal-title">Rudra Mittal — Curriculum Vitae</h2>
+        <p class="modal-subtitle">BSc Computer Science (Final Year) · De Montfort University, Dubai</p>
+        <div class="modal-body">
+          <h3>Experience</h3>
+          <p><strong>Machine Learning Intern</strong> — Unified Mentor Pvt. Ltd., India (Apr 2026 – Jul 2026)</p>
+          <h3>Featured Projects</h3>
+          <ul>
+            <li><strong>Customer Churn MLOps Pipeline:</strong> XGBoost (0.8421 ROC-AUC, 0.6547 PR-AUC, 0.6263 F1), MLflow, DVC/DagsHub, FastAPI, Docker, GitHub Actions CI/CD, Evidently drift monitoring on Render.</li>
+            <li><strong>Car Price Predictor:</strong> End-to-end regression workflow predicting general car prices using Python and Scikit-learn.</li>
+          </ul>
+          <h3>Certifications</h3>
+          <p>Anthropic — AI Fluency: Framework &amp; Foundations</p>
+        </div>
+        <div class="btn-container modal-actions">
+          <button class="btn btn-color-1" onclick="window.print()">Print / Save PDF</button>
+          <button class="btn btn-color-2" onclick="closeModal('cv-modal')">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Details Modal -->
+    <div id="project-modal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'project-modal')">
+      <div class="modal-card">
+        <button class="modal-close" onclick="closeModal('project-modal')" aria-label="Close modal">&times;</button>
+        <h2 id="project-modal-title" class="modal-title"></h2>
+        <p id="project-modal-stack" class="modal-subtitle"></p>
+        <div id="project-modal-body" class="modal-body"></div>
+        <div class="btn-container modal-actions">
+          <button class="btn btn-color-2" onclick="closeModal('project-modal')">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

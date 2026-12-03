@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" rx="24" fill="#1e1e1e"/>
+  <path d="M48 210 Q120 190 168 150 T288 110 T352 76" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M48 228 Q130 212 184 182 T304 148 T352 128" fill="none" stroke="#777777" stroke-width="3" stroke-dasharray="6 6"/>
+  <text x="48" y="54" font-family="Poppins, Arial, sans-serif" font-size="18" font-weight="600" fill="#ffffff">Sales Trend Forecast</text>
+  <text x="48" y="268" font-family="Poppins, Arial, sans-serif" font-size="14" fill="#aaaaaa">Python · SQLite · Time-Series ML</text>
+</svg>
