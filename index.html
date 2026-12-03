@@ -4,382 +4,925 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rudra Mittal | Portfolio</title>
+    <title>Rudra Mittal | ML &amp; Data Science Portfolio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='12' fill='%23141312'/%3E%3Cpath d='M14 5 A9 9 0 0 0 14 23 Z' fill='%23ff4d00'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Portfolio of Rudra Mittal — BSc Computer Science student at De Montfort University, Dubai building end-to-end machine learning, MLOps, and full-stack data systems."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="mediaqueries.css" />
   </head>
   <body>
-    <!-- Desktop Navigation -->
-    <nav id="desktop-nav">
-      <div class="logo">Rudra Mittal</div>
-      <div>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-    </nav>
+    <!-- Top Scroll Progress Hairline -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
 
-    <!-- Mobile Hamburger Navigation -->
-    <nav id="hamburger-nav">
-      <div class="logo">Rudra Mittal</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()" aria-label="Toggle navigation menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
-      </div>
-    </nav>
+    <!-- Sticky Floating Pill Header (Reveals on scroll past hero) -->
+    <header class="floating-nav" id="floating-nav" aria-label="Floating navigation">
+      <a href="#home" class="brand-mark brand-mark--compact" aria-label="Rudra Mittal home">
+        <svg class="brand-emblem" viewBox="0 0 28 28" aria-hidden="true">
+          <circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M14 3 A11 11 0 0 0 14 25 Z" fill="currentColor" />
+        </svg>
+        <span>Rudra</span>
+      </a>
+      <nav class="floating-nav__links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#experience" data-nav="experience">Capabilities</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#credentials" data-nav="credentials">Credentials</a>
+      </nav>
+      <a href="#contact" class="pill-cta pill-cta--expand pill-cta--dark pill-cta--sm floating-nav__talk">
+        <span>Let's talk</span>
+        <span class="pill-cta__circle" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none">
+            <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </a>
+      <button
+        class="mobile-menu-btn floating-nav__menu"
+        onclick="openMobileMenu()"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </header>
 
-    <!-- Profile / Hero Section -->
-    <section id="profile">
-      <div class="section__pic-container">
-        <img
-          src="assets/my photo liinkedin.PNG"
-          alt="Rudra Mittal profile picture"
-          class="profile-pic"
-        />
+    <!-- Mobile Fullscreen Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer__head">
+        <a href="#home" class="brand-mark" onclick="closeMobileMenu()">
+          <svg class="brand-emblem" viewBox="0 0 28 28" aria-hidden="true">
+            <circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M14 3 A11 11 0 0 0 14 25 Z" fill="currentColor" />
+          </svg>
+          <span>Rudra</span>
+        </a>
+        <button class="mobile-drawer__close" onclick="closeMobileMenu()" aria-label="Close menu">
+          &times;
+        </button>
       </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Rudra Mittal</h1>
-        <p class="section__text__p2">Data Science &amp; ML Engineer</p>
-        <div class="btn-container">
-          <button class="btn btn-color-2" onclick="openCvModal()">
-            Download CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
-          </button>
+      <nav class="mobile-drawer__nav">
+        <a href="#home" onclick="closeMobileMenu()"><span>/ 01 /</span> Home</a>
+        <a href="#about" onclick="closeMobileMenu()"><span>/ 02 /</span> About</a>
+        <a href="#experience" onclick="closeMobileMenu()"><span>/ 03 /</span> Capabilities</a>
+        <a href="#projects" onclick="closeMobileMenu()"><span>/ 04 /</span> Projects</a>
+        <a href="#credentials" onclick="closeMobileMenu()"><span>/ 05 /</span> Credentials</a>
+        <a href="#contact" onclick="closeMobileMenu()"><span>/ 06 /</span> Contact</a>
+      </nav>
+      <div class="mobile-drawer__foot">
+        <button class="pill-cta pill-cta--expand pill-cta--light" onclick="closeMobileMenu(); openCvModal();">
+          <span>View CV</span>
+          <span class="pill-cta__circle pill-cta__circle--orange" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none">
+              <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         HERO SECTION (Framed Citrine Layout + Studio Cutout)
+         ========================================================= -->
+    <div class="page-frame">
+      <section class="hero" id="home">
+        <!-- Atmospheric Studio Glow + Transparent Subject Cutout -->
+        <div class="hero__media" aria-hidden="true">
+          <div class="hero__backdrop"></div>
+          <div class="hero__glow"></div>
+          <div class="hero__watermark">RUDRA</div>
+          <img
+            src="assets/rudra-standing.png"
+            alt="Rudra Mittal studio portrait"
+            class="hero__cutout"
+            id="hero-parallax-img"
+          />
+          <div class="hero__scrim"></div>
         </div>
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.svg"
-            alt="My LinkedIn profile"
-            class="icon"
-            onclick="window.open('https://www.linkedin.com/in/rudramittal', '_blank')"
-          />
-          <img
-            src="./assets/github.svg"
-            alt="My GitHub profile"
-            class="icon"
-            onclick="window.open('https://github.com/rudramittal483', '_blank')"
-          />
+
+        <!-- Top-Left White Notched Brand Tab -->
+        <div class="hero__notch hero__notch--left">
+          <a href="#home" class="brand-mark" aria-label="Rudra Mittal">
+            <svg class="brand-emblem" viewBox="0 0 28 28" aria-hidden="true">
+              <circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M14 3 A11 11 0 0 0 14 25 Z" fill="currentColor" />
+            </svg>
+            <span>Rudra</span>
+          </a>
+          <svg class="fillet fillet--tl-right" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M0 0H24A24 24 0 0 0 0 24Z" fill="#ffffff" />
+          </svg>
+          <svg class="fillet fillet--tl-bottom" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M0 0H24A24 24 0 0 0 0 24Z" fill="#ffffff" />
+          </svg>
+        </div>
+
+        <!-- Centered Floating Navigation -->
+        <nav class="hero__nav" aria-label="Primary navigation">
+          <a href="#home" class="is-active" data-nav="home">Home</a>
+          <a href="#about" data-nav="about">About</a>
+          <a href="#experience" data-nav="experience">Capabilities</a>
+          <a href="#projects" data-nav="projects">Projects</a>
+          <a href="#credentials" data-nav="credentials">Credentials</a>
+        </nav>
+
+        <!-- Top-Right White Notched CTA Tab -->
+        <div class="hero__notch hero__notch--right">
+          <a href="#contact" class="pill-cta pill-cta--expand pill-cta--dark desktop-talk-cta">
+            <span>Let's talk</span>
+            <span class="pill-cta__circle" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+          <button
+            class="mobile-menu-btn"
+            onclick="openMobileMenu()"
+            aria-label="Open navigation menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+          <svg class="fillet fillet--tr-left" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M24 0H0A24 24 0 0 1 24 24Z" fill="#ffffff" />
+          </svg>
+          <svg class="fillet fillet--tr-bottom" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M24 0H0A24 24 0 0 1 24 24Z" fill="#ffffff" />
+          </svg>
+        </div>
+
+        <!-- Hero Interior Content -->
+        <div class="hero__content">
+          <!-- Left Column: Interactive / 05 / -> / 01 / Index & Proof Stack -->
+          <div class="hero__left">
+            <ul class="discipline-rail" id="discipline-rail" aria-label="Core disciplines">
+              <li class="discipline-rail__item" data-index="4" data-tag="GitHub Actions · GHCR · Evidently AI · Anthropic API">
+                <span class="discipline-rail__num">/ 05 /</span>
+                <span class="discipline-rail__label">CI/CD &amp; LLM Systems</span>
+              </li>
+              <li class="discipline-rail__item" data-index="3" data-tag="PostgreSQL · MySQL · SQLite · PySpark · Pandas">
+                <span class="discipline-rail__num">/ 04 /</span>
+                <span class="discipline-rail__label">Data Engineering</span>
+              </li>
+              <li class="discipline-rail__item is-active" data-index="2" data-tag="FastAPI · MLflow · DVC · Docker · Render Live">
+                <span class="discipline-rail__num">/ 03 /</span>
+                <span class="discipline-rail__label">MLOps Systems</span>
+              </li>
+              <li class="discipline-rail__item" data-index="1" data-tag="Python · Scikit-learn · XGBoost · Lasso Regression">
+                <span class="discipline-rail__num">/ 02 /</span>
+                <span class="discipline-rail__label">Predictive Modeling</span>
+              </li>
+              <li class="discipline-rail__item" data-index="0" data-tag="JavaScript · Node.js · HTML5/CSS3 · C# / ASP.NET">
+                <span class="discipline-rail__num">/ 01 /</span>
+                <span class="discipline-rail__label">Full-Stack AI Web</span>
+              </li>
+            </ul>
+
+            <p class="hero__active-tech" id="hero-active-tech">
+              FastAPI · MLflow · DVC · Docker · Render Live
+            </p>
+
+            <div class="proof-cluster">
+              <div class="proof-cluster__avatars">
+                <span class="proof-badge proof-badge--orange" title="XGBoost & Scikit-learn">ML</span>
+                <span class="proof-badge" title="FastAPI & Docker">API</span>
+                <span class="proof-badge" title="MLflow & DVC">DVC</span>
+                <span class="proof-badge" title="Anthropic Certified">AI</span>
+                <a
+                  href="#projects"
+                  class="proof-badge proof-badge--action"
+                  aria-label="Jump to featured projects"
+                >
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M5 11L11 5M11 5H6.5M11 5v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+              <p class="proof-cluster__caption">Production ML &amp; Anthropic certified</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Magazine-Scale Editorial Statement + CTA -->
+          <div class="hero__right">
+            <span class="hero__edition">ISSUE 01 · DUBAI, UAE · ML &amp; DATA SCIENCE</span>
+            <h1 class="hero__headline reveal-hero">
+              I engineer ML systems with <em>clean architecture</em> and the confidence
+              of <em>production MLOps</em>, built for measurable impact.
+            </h1>
+            <div class="hero__actions reveal-hero reveal-hero--delay">
+              <a href="#about" class="pill-cta pill-cta--expand pill-cta--light">
+                <span>More about me</span>
+                <span class="pill-cta__circle pill-cta__circle--orange" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </a>
+              <button class="hero__ghost-btn" onclick="openCvModal()">
+                Interactive CV
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Oversized Magazine Kinetic Marquee -->
+        <div class="hero__marquee" aria-hidden="true">
+          <div class="marquee-track" id="hero-marquee-track">
+            <span>Crafted With <em>Precision</em></span>
+            <span class="marquee-dot">/</span>
+            <span>Rudra Mittal</span>
+            <span class="marquee-dot">/</span>
+            <span>MLOps &amp; <em>Data Science</em></span>
+            <span class="marquee-dot">/</span>
+            <span>Crafted With <em>Precision</em></span>
+            <span class="marquee-dot">/</span>
+            <span>Rudra Mittal</span>
+            <span class="marquee-dot">/</span>
+            <span>MLOps &amp; <em>Data Science</em></span>
+            <span class="marquee-dot">/</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         ABOUT & STUDIO PORTRAIT CUTOUT STAGE
+         ========================================================= -->
+    <section class="section section--light" id="about">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">/ 01 / ABOUT ME</span>
+          <h2 class="section-title">
+            Turning raw datasets into <em>resilient, deployed</em> intelligence.
+          </h2>
+        </div>
+
+        <div class="about-editorial-grid">
+          <!-- Cutout Portrait Stage #2: rudra-seated-angle.png -->
+          <figure class="portrait-stage portrait-stage--about" data-reveal>
+            <div class="portrait-stage__aura"></div>
+            <img
+              src="assets/rudra-seated-angle.png"
+              alt="Rudra Mittal seated portrait cutout"
+              class="portrait-stage__img"
+            />
+            <figcaption class="portrait-stage__tag">
+              <span>RUDRA MITTAL</span>
+              <span>BSc CS · DMU DUBAI</span>
+            </figcaption>
+          </figure>
+
+          <!-- Right Bio + Animated Metric Cards -->
+          <div class="about-right-col">
+            <article class="about-card about-card--dark" data-reveal data-delay="1">
+              <div class="about-card__meta">
+                <span class="status-pill">
+                  <span class="status-pill__dot"></span>
+                  Open to ML / Data Science Roles
+                </span>
+                <span class="about-card__loc">Dubai, UAE</span>
+              </div>
+              <p class="about-card__lead">
+                I'm <strong>Rudra Mittal</strong>, a 3rd-year BSc Computer Science
+                student at <strong>De Montfort University, Dubai</strong> (Expected
+                June 2027) and former <strong>Machine Learning Intern</strong> at
+                Unified Mentor Pvt. Ltd. (India).
+              </p>
+              <p class="about-card__body">
+                My work spans the full lifecycle—from exploratory data analysis,
+                feature engineering, and regression/classification modeling in Python
+                to reproducible DVC + MLflow tracking, containerized FastAPI APIs,
+                GitHub Actions CI/CD, and Evidently drift monitoring.
+              </p>
+              <div class="about-card__actions">
+                <button class="pill-cta pill-cta--expand pill-cta--light" onclick="openCvModal()">
+                  <span>View CV / Resume</span>
+                  <span class="pill-cta__circle pill-cta__circle--orange" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+                <a
+                  href="https://github.com/rudramittal483"
+                  target="_blank"
+                  rel="noopener"
+                  class="icon-pill"
+                  aria-label="GitHub profile"
+                >
+                  <img src="assets/github.svg" alt="" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/rudramittal"
+                  target="_blank"
+                  rel="noopener"
+                  class="icon-pill"
+                  aria-label="LinkedIn profile"
+                >
+                  <img src="assets/linkedin.svg" alt="" />
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </article>
+
+            <div class="metrics-grid">
+              <div class="metric-card" data-reveal data-delay="1">
+                <span class="metric-card__tag">Churn MLOps</span>
+                <div class="metric-card__value" data-count="0.8421" data-decimals="4">0.8421</div>
+                <p class="metric-card__label">XGBoost ROC-AUC (0.6547 PR-AUC &amp; 77.5% recall)</p>
+              </div>
+              <div class="metric-card" data-reveal data-delay="2">
+                <span class="metric-card__tag">Car Valuation</span>
+                <div class="metric-card__value" data-count="0.870" data-decimals="3">0.870</div>
+                <p class="metric-card__label">Lasso Regression test R² across 301 vehicles</p>
+              </div>
+              <div class="metric-card" data-reveal data-delay="3">
+                <span class="metric-card__tag">Certifications</span>
+                <div class="metric-card__value" data-count="4" data-decimals="0" data-suffix="×">4×</div>
+                <p class="metric-card__label">Anthropic AI Fluency, Claude API &amp; Claude Code</p>
+              </div>
+              <div class="metric-card metric-card--accent" data-reveal data-delay="4">
+                <span class="metric-card__tag">Graduation</span>
+                <div class="metric-card__value" data-count="2027" data-decimals="0">2027</div>
+                <p class="metric-card__label">BSc Computer Science · De Montfort University Dubai</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about">
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/about-pic.svg"
-            alt="Rudra Mittal workspace illustration"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience.svg"
-                alt="Experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>Machine Learning Intern<br />Unified Mentor Pvt. Ltd. (India)</p>
+    <!-- =========================================================
+         CAPABILITIES & TECHNICAL STACK (Dark Obsidian + Cutout #3)
+         ========================================================= -->
+    <div class="page-frame">
+      <section class="section section--obsidian" id="experience">
+        <div class="container">
+          <div class="section-head section-head--row" data-reveal>
+            <div>
+              <span class="eyebrow">/ 02 / CAPABILITIES &amp; EXPERIENCE</span>
+              <h2 class="section-title section-title--white">
+                End-to-end engineering from <em>notebook</em> to monitored API.
+              </h2>
             </div>
-            <div class="details-container">
+            <p class="section-subcopy">
+              Click or hover any capability track to inspect the exact tools,
+              frameworks, and production practices I ship with.
+            </p>
+          </div>
+
+          <div class="capabilities-layout">
+            <div class="capabilities-list" id="capabilities-list" data-reveal>
+              <button class="cap-row is-active" type="button" data-cap="mlops">
+                <span class="cap-row__num">/ 01 /</span>
+                <span class="cap-row__title">MLOps &amp; Production Serving</span>
+                <span class="cap-row__arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="cap-row" type="button" data-cap="ml">
+                <span class="cap-row__num">/ 02 /</span>
+                <span class="cap-row__title">Machine Learning &amp; Predictive Modeling</span>
+                <span class="cap-row__arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="cap-row" type="button" data-cap="data">
+                <span class="cap-row__num">/ 03 /</span>
+                <span class="cap-row__title">Data Engineering &amp; Analytics</span>
+                <span class="cap-row__arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="cap-row" type="button" data-cap="cicd">
+                <span class="cap-row__num">/ 04 /</span>
+                <span class="cap-row__title">CI/CD, Drift Monitoring &amp; LLMs</span>
+                <span class="cap-row__arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="cap-row" type="button" data-cap="web">
+                <span class="cap-row__num">/ 05 /</span>
+                <span class="cap-row__title">Full-Stack Web &amp; Core Languages</span>
+                <span class="cap-row__arrow" aria-hidden="true">↗</span>
+              </button>
+
+              <div class="internship-box internship-box--inline">
+                <div class="internship-box__head">
+                  <span class="internship-box__role">Machine Learning Intern</span>
+                  <span class="internship-box__date">Apr – Jul 2026</span>
+                </div>
+                <p class="internship-box__org">Unified Mentor Pvt. Ltd. · India</p>
+                <p class="internship-box__copy">
+                  Executed two industry-partnered ML briefs covering data cleaning,
+                  feature engineering, hyperparameter tuning, version-controlled
+                  notebooks, and structured model comparison reports.
+                </p>
+              </div>
+            </div>
+
+            <aside class="capability-panel" id="capability-panel" data-reveal data-delay="1">
+              <!-- Cutout Portrait Stage #3: rudra-seated-front.png -->
+              <div class="cap-portrait-stage">
+                <div class="cap-portrait-stage__glow"></div>
+                <img
+                  src="assets/rudra-seated-front.png"
+                  alt="Rudra Mittal front-facing seated studio portrait"
+                  class="cap-portrait-stage__img"
+                />
+              </div>
+
+              <div class="capability-panel__top">
+                <span class="eyebrow" id="cap-panel-num">/ 01 / FOCUS</span>
+                <h3 id="cap-panel-title">MLOps &amp; Production Serving</h3>
+                <p id="cap-panel-desc">
+                  Packaging trained models into validated FastAPI endpoints inside
+                  multi-stage Docker containers with reproducible DVC data pipelines
+                  and MLflow experiment tracking.
+                </p>
+              </div>
+              <div class="capability-panel__tags" id="cap-panel-tags">
+                <span>FastAPI</span>
+                <span>Pydantic v2</span>
+                <span>Uvicorn</span>
+                <span>MLflow</span>
+                <span>DVC + DagsHub</span>
+                <span>Docker</span>
+                <span>Render</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PROJECTS SHOWCASE SECTION
+         ========================================================= -->
+    <section class="section section--light" id="projects">
+      <div class="container">
+        <div class="section-head section-head--row" data-reveal>
+          <div>
+            <span class="eyebrow">/ 03 / SELECTED WORK</span>
+            <h2 class="section-title">
+              Shipped systems built with <em>measurable</em> benchmarks.
+            </h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+            <button class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">
+              All Builds
+            </button>
+            <button class="filter-tab" data-filter="ml" role="tab" aria-selected="false">
+              MLOps &amp; ML
+            </button>
+            <button class="filter-tab" data-filter="web" role="tab" aria-selected="false">
+              Full-Stack Web
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Featured Project 1: Customer Churn MLOps Pipeline -->
+          <article class="project-card project-card--featured" data-category="ml" data-reveal>
+            <div class="project-card__visual">
               <img
-                src="./assets/education.svg"
-                alt="Education icon"
-                class="icon"
+                src="assets/churn-architecture.jpg"
+                alt="Customer Churn MLOps Pipeline system architecture diagram"
+                loading="lazy"
               />
-              <h3>Education</h3>
-              <p>BSc Computer Science (Final Year)<br />De Montfort University, Dubai</p>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span>/ 01 / MLOPS &amp; DEPLOYMENT</span>
+                <span class="project-card__status">● Live API</span>
+              </div>
+              <h3>End-to-End Customer Churn MLOps Pipeline</h3>
+              <p>
+                Production ML pipeline predicting telecom customer churn and assigning
+                actionable retention risk tiers (Low, Medium, High) via containerized
+                FastAPI, MLflow + DVC tracking, GHCR CI/CD, and scheduled Evidently
+                drift monitoring.
+              </p>
+              <div class="project-card__stats">
+                <div><strong>0.8421</strong><span>ROC-AUC</span></div>
+                <div><strong>0.6547</strong><span>PR-AUC</span></div>
+                <div><strong>0.6263</strong><span>F1 Score</span></div>
+                <div><strong>77.5%</strong><span>Recall</span></div>
+              </div>
+              <div class="project-card__tags">
+                <span>XGBoost</span>
+                <span>FastAPI</span>
+                <span>MLflow</span>
+                <span>DVC</span>
+                <span>Docker</span>
+                <span>GitHub Actions</span>
+                <span>Evidently AI</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="pill-cta pill-cta--expand pill-cta--dark" onclick="openProjectModal('churn')">
+                  <span>Case Study</span>
+                  <span class="pill-cta__circle pill-cta__circle--orange" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+                <a
+                  href="https://churn-api-latest-ssz5.onrender.com/docs"
+                  target="_blank"
+                  rel="noopener"
+                  class="pill-cta pill-cta--liquid pill-cta--outline"
+                >
+                  <span>Live Swagger</span>
+                  <span class="pill-cta__circle" aria-hidden="true">
+                    <svg viewBox="0 0 16 19" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z" fill="currentColor"></path>
+                    </svg>
+                  </span>
+                </a>
+                <a
+                  href="https://github.com/rudramittal483/churn-mlops-pipeline"
+                  target="_blank"
+                  rel="noopener"
+                  class="pill-cta pill-cta--liquid pill-cta--outline"
+                >
+                  <span>GitHub</span>
+                  <span class="pill-cta__circle" aria-hidden="true">
+                    <svg viewBox="0 0 16 19" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z" fill="currentColor"></path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Car Price Predictor -->
+          <article class="project-card" data-category="ml" data-reveal data-delay="1">
+            <div class="project-card__visual project-card__visual--svg">
+              <svg viewBox="0 0 560 320" class="telemetry-svg" aria-label="Car Price Predictor Regression Visualization">
+                <rect width="560" height="320" fill="#131312" />
+                <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                  <line x1="56" y1="60" x2="504" y2="60" />
+                  <line x1="56" y1="120" x2="504" y2="120" />
+                  <line x1="56" y1="180" x2="504" y2="180" />
+                  <line x1="56" y1="240" x2="504" y2="240" />
+                </g>
+                <line x1="68" y1="248" x2="486" y2="64" stroke="#FF4D00" stroke-width="3" stroke-dasharray="6 6" />
+                <g fill="#ffffff" opacity="0.88">
+                  <circle cx="96" cy="236" r="5" />
+                  <circle cx="128" cy="212" r="5" />
+                  <circle cx="164" cy="204" r="5" />
+                  <circle cx="205" cy="182" r="5" />
+                  <circle cx="244" cy="176" r="5" />
+                  <circle cx="288" cy="148" r="5" />
+                  <circle cx="332" cy="136" r="5" />
+                  <circle cx="378" cy="108" r="5" />
+                  <circle cx="422" cy="95" r="5" />
+                  <circle cx="468" cy="74" r="5" />
+                </g>
+                <circle cx="378" cy="108" r="9" fill="none" stroke="#FF4D00" stroke-width="2.5" />
+                <text x="56" y="42" fill="#FF4D00" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">LASSO REGRESSION · TEST R² = 0.870</text>
+                <text x="56" y="286" fill="rgba(255,255,255,0.68)" font-family="Plus Jakarta Sans, sans-serif" font-size="13">301 Vehicles · 90/10 Split · Linear vs Lasso</text>
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span>/ 02 / PREDICTIVE ML</span>
+                <span>2026</span>
+              </div>
+              <h3>Machine Learning Car Price Predictor</h3>
+              <p>
+                Supervised regression pipeline analyzing 301 vehicles across year,
+                present price, mileage, fuel type, seller type, and transmission,
+                achieving a 0.870 test R² score with Lasso Regression.
+              </p>
+              <div class="project-card__tags">
+                <span>Python</span>
+                <span>Scikit-learn</span>
+                <span>Lasso Regression</span>
+                <span>Pandas</span>
+                <span>Matplotlib</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="pill-cta pill-cta--expand pill-cta--dark" onclick="openProjectModal('car')">
+                  <span>Case Study</span>
+                  <span class="pill-cta__circle pill-cta__circle--orange" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+                <a
+                  href="https://github.com/rudramittal483/Car-Price-Predictor"
+                  target="_blank"
+                  rel="noopener"
+                  class="pill-cta pill-cta--liquid pill-cta--outline"
+                >
+                  <span>GitHub</span>
+                  <span class="pill-cta__circle" aria-hidden="true">
+                    <svg viewBox="0 0 16 19" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z" fill="currentColor"></path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Personal Finance Advisor Web Platform -->
+          <article class="project-card" data-category="web" data-reveal data-delay="2">
+            <div class="project-card__visual project-card__visual--svg">
+              <svg viewBox="0 0 560 320" class="telemetry-svg" aria-label="Personal Finance Advisor Architecture Visual">
+                <rect width="560" height="320" fill="#131312" />
+                <rect x="44" y="68" width="210" height="84" rx="14" fill="#1E1D1B" stroke="rgba(255,255,255,0.14)" />
+                <rect x="296" y="68" width="220" height="84" rx="14" fill="#1E1D1B" stroke="rgba(255,255,255,0.14)" />
+                <rect x="44" y="176" width="472" height="86" rx="14" fill="#1B1A18" stroke="#FF4D00" stroke-opacity="0.65" />
+                <text x="64" y="102" fill="#FF4D00" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">MODULE A</text>
+                <text x="64" y="128" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">Income Engine</text>
+                <text x="316" y="102" fill="#FF4D00" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">MODULE B</text>
+                <text x="316" y="128" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">Intangible Assets</text>
+                <text x="64" y="210" fill="rgba(255,255,255,0.65)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">SAVINGS PROJECTIONS &amp; VALIDATION</text>
+                <text x="64" y="238" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="500">Node.js · Better-SQLite3 · Bcryptjs · 6-Block Financial UI</text>
+                <text x="44" y="42" fill="#FF4D00" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">UNIVERSITY GROUP PROJECT · 2 AGILE SPRINTS</text>
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span>/ 03 / FULL-STACK WEB</span>
+                <span>2026</span>
+              </div>
+              <h3>Personal Finance Advisor Web Platform</h3>
+              <p>
+                6-block financial advisory web application where I architected the
+                Income and Intangible Assets modules, backend financial validation,
+                and personalized savings projection charts across two Agile sprints.
+              </p>
+              <div class="project-card__tags">
+                <span>Node.js</span>
+                <span>JavaScript</span>
+                <span>SQLite</span>
+                <span>HTML5 / CSS3</span>
+                <span>Agile</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="pill-cta pill-cta--expand pill-cta--dark" onclick="openProjectModal('finance')">
+                  <span>Case Study</span>
+                  <span class="pill-cta__circle pill-cta__circle--orange" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+                <a
+                  href="https://github.com/HamzaBTW/Uni-Web-Application-Personal-Financial-Assistance-"
+                  target="_blank"
+                  rel="noopener"
+                  class="pill-cta pill-cta--liquid pill-cta--outline"
+                >
+                  <span>GitHub</span>
+                  <span class="pill-cta__circle" aria-hidden="true">
+                    <svg viewBox="0 0 16 19" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z" fill="currentColor"></path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EDUCATION & ANTHROPIC CERTIFICATIONS
+         ========================================================= -->
+    <section class="section section--tinted" id="credentials">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">/ 04 / EDUCATION &amp; CERTIFICATIONS</span>
+          <h2 class="section-title">Academic foundation &amp; <em>verified</em> AI credentials.</h2>
+        </div>
+
+        <div class="credentials-grid">
+          <article class="edu-card" data-reveal>
+            <div class="edu-card__top">
+              <span class="eyebrow">UNIVERSITY</span>
+              <span class="edu-card__year">Expected June 2027</span>
+            </div>
+            <h3>Bachelor of Science in Computer Science</h3>
+            <p class="edu-card__place">De Montfort University, Dubai · Current: 3rd Year</p>
+            <div class="edu-card__coursework">
+              <span>Data Structures &amp; Algorithms</span>
+              <span>Database Design &amp; Implementation</span>
+              <span>Operating Systems &amp; Networks</span>
+              <span>OO Design &amp; Development</span>
+              <span>Web Application Development</span>
+              <span>Agile Development</span>
+            </div>
+          </article>
+
+          <div class="certs-grid">
+            <article class="cert-card" data-reveal data-delay="1">
+              <span class="cert-card__issuer">Anthropic · March 2026</span>
+              <h4>AI Fluency: Framework &amp; Foundations</h4>
+              <p>LLM architecture concepts, AI safety frameworks, and Constitutional AI principles.</p>
+            </article>
+
+            <article class="cert-card" data-reveal data-delay="2">
+              <span class="cert-card__issuer">Anthropic · March 29, 2026</span>
+              <h4>Claude with the Anthropic API</h4>
+              <p>Certificate ID: <code>itsh2r73ij4m</code></p>
+              <a
+                href="https://verify.skilljar.com/c/itsh2r73ij4m"
+                target="_blank"
+                rel="noopener"
+                class="cert-card__verify"
+              >
+                Verify Credential ↗
+              </a>
+            </article>
+
+            <article class="cert-card" data-reveal data-delay="3">
+              <span class="cert-card__issuer">Anthropic · March 29, 2026</span>
+              <h4>Claude Code in Action</h4>
+              <p>Certificate ID: <code>6bzrwvthtkvv</code></p>
+              <a
+                href="https://verify.skilljar.com/c/6bzrwvthtkvv"
+                target="_blank"
+                rel="noopener"
+                class="cert-card__verify"
+              >
+                Verify Credential ↗
+              </a>
+            </article>
+
+            <article class="cert-card" data-reveal data-delay="4">
+              <span class="cert-card__issuer">Anthropic · 2026</span>
+              <h4>Claude 101</h4>
+              <p>Core prompting workflows, evaluation, and practical production patterns.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT & CONVERSION FOOTER
+         ========================================================= -->
+    <div class="page-frame page-frame--bottom">
+      <footer class="footer-hero" id="contact">
+        <div class="container">
+          <div class="footer-hero__top" data-reveal>
+            <span class="eyebrow">/ 05 / LET'S TALK</span>
+            <h2 class="footer-hero__title">
+              Ready to build <em>intelligent</em> ML &amp; data systems together.
+            </h2>
+            <div class="footer-hero__actions">
+              <a href="mailto:rudralinkedin67@gmail.com" class="pill-cta pill-cta--expand pill-cta--light">
+                <span>rudralinkedin67@gmail.com</span>
+                <span class="pill-cta__circle pill-cta__circle--orange" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </a>
+              <button class="outline-pill outline-pill--dark" id="copy-email-btn" onclick="copyEmail()">
+                Copy Email
+              </button>
+              <a
+                href="https://www.linkedin.com/in/rudramittal"
+                target="_blank"
+                rel="noopener"
+                class="pill-cta pill-cta--liquid pill-cta--outline-dark"
+              >
+                <span>LinkedIn</span>
+                <span class="pill-cta__circle" aria-hidden="true">
+                  <svg viewBox="0 0 16 19" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+              </a>
+              <a
+                href="https://github.com/rudramittal483"
+                target="_blank"
+                rel="noopener"
+                class="pill-cta pill-cta--liquid pill-cta--outline-dark"
+              >
+                <span>GitHub</span>
+                <span class="pill-cta__circle" aria-hidden="true">
+                  <svg viewBox="0 0 16 19" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+              </a>
             </div>
           </div>
-          <div class="text-container">
-            <p>
-              Final-year Computer Science student focused on building end-to-end
-              machine learning and data engineering systems—from exploratory
-              modeling and SQL/PySpark analytics to containerized FastAPI
-              services with automated CI/CD and drift monitoring. Passionate
-              about clean architecture, practical problem-solving, and shipping
-              reliable data products.
+
+          <div class="footer-hero__bar">
+            <a href="#home" class="brand-mark brand-mark--white">
+              <svg class="brand-emblem" viewBox="0 0 28 28" aria-hidden="true">
+                <circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M14 3 A11 11 0 0 0 14 25 Z" fill="currentColor" />
+              </svg>
+              <span>Rudra Mittal</span>
+            </a>
+            <div class="footer-hero__links">
+              <a href="#home">Home</a>
+              <a href="#about">About</a>
+              <a href="#experience">Capabilities</a>
+              <a href="#projects">Projects</a>
+              <a href="#credentials">Credentials</a>
+            </div>
+            <p class="footer-hero__copy">
+              &copy; 2026 Rudra Mittal · Dubai, UAE
             </p>
           </div>
         </div>
-      </div>
-      <img
-        src="./assets/arrow.svg"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-    </section>
+      </footer>
+    </div>
 
-    <!-- Experience / Skills Section -->
-    <section id="experience">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Experience</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h2 class="experience-sub-title">Machine Learning &amp; Data</h2>
-            <div class="article-container">
-              <article>
-                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
-                <div>
-                  <h3>Python</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
-                <div>
-                  <h3>Scikit-learn</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
-                <div>
-                  <h3>XGBoost</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
-                <div>
-                  <h3>SQL &amp; SQLite</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
-                <div>
-                  <h3>PySpark</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
-                <div>
-                  <h3>MLflow &amp; DVC</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="details-container">
-            <h2 class="experience-sub-title">MLOps &amp; Engineering</h2>
-            <div class="article-container">
-              <article>
-                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
-                <div>
-                  <h3>FastAPI</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
-                <div>
-                  <h3>Docker</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
-                <div>
-                  <h3>GitHub Actions</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
-                <div>
-                  <h3>Evidently AI</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
-                <div>
-                  <h3>C# / ASP.NET</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img src="./assets/checkmark.svg" alt="Checkmark icon" class="icon" />
-                <div>
-                  <h3>Git &amp; Azure SQL</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.svg"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-1.svg"
-                alt="Customer Churn MLOps Pipeline"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Churn MLOps Pipeline</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://github.com/rudramittal483/churn-mlops-pipeline', '_blank')"
-              >
-                GitHub
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="openProjectModal('churn')"
-              >
-                Details
-              </button>
-            </div>
-          </div>
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-2.svg"
-                alt="Car Price Predictor"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Car Price Predictor</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="window.open('https://github.com/rudramittal483/Car-Price-Predictor', '_blank')"
-              >
-                GitHub
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="openProjectModal('car')"
-              >
-                Details
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.svg"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.svg"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p><a href="mailto:rudralinkedin67@gmail.com">rudralinkedin67@gmail.com</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.svg"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://www.linkedin.com/in/rudramittal" target="_blank" rel="noopener">LinkedIn</a></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
-      <p>Copyright &#169; 2026 Rudra Mittal. All Rights Reserved.</p>
-    </footer>
-
-    <!-- CV Preview Modal -->
+    <!-- =========================================================
+         CV PREVIEW MODAL
+         ========================================================= -->
     <div id="cv-modal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'cv-modal')">
-      <div class="modal-card">
-        <button class="modal-close" onclick="closeModal('cv-modal')" aria-label="Close modal">&times;</button>
-        <h2 class="modal-title">Rudra Mittal — Curriculum Vitae</h2>
-        <p class="modal-subtitle">BSc Computer Science (Final Year) · De Montfort University, Dubai</p>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+        <button class="modal-close" onclick="closeModal('cv-modal')" aria-label="Close CV modal">&times;</button>
+        <span class="eyebrow">CURRICULUM VITAE</span>
+        <h2 class="modal-title" id="cv-modal-title">Rudra Mittal</h2>
+        <p class="modal-subtitle">
+          BSc Computer Science (3rd Year, Expected June 2027) · De Montfort University, Dubai
+        </p>
         <div class="modal-body">
+          <h3>Summary</h3>
+          <p>
+            Machine Learning and Data Science practitioner proficient in Python, SQL,
+            Scikit-learn, XGBoost, and FastAPI MLOps pipelines. Seeking an internship
+            or part-time role in Data Science, ML, or AI engineering.
+          </p>
           <h3>Experience</h3>
-          <p><strong>Machine Learning Intern</strong> — Unified Mentor Pvt. Ltd., India (Apr 2026 – Jul 2026)</p>
-          <h3>Featured Projects</h3>
+          <p>
+            <strong>Machine Learning Intern</strong> — Unified Mentor Pvt. Ltd., India
+            (Apr 2026 – Jul 2026)
+          </p>
+          <h3>Selected Projects</h3>
           <ul>
-            <li><strong>Customer Churn MLOps Pipeline:</strong> XGBoost (0.8421 ROC-AUC, 0.6547 PR-AUC, 0.6263 F1), MLflow, DVC/DagsHub, FastAPI, Docker, GitHub Actions CI/CD, Evidently drift monitoring on Render.</li>
-            <li><strong>Car Price Predictor:</strong> End-to-end regression workflow predicting general car prices using Python and Scikit-learn.</li>
+            <li>
+              <strong>Customer Churn MLOps Pipeline:</strong> XGBoost (0.8421 ROC-AUC,
+              0.6547 PR-AUC, 0.6263 F1), MLflow, DVC/DagsHub, FastAPI, Docker, GitHub
+              Actions CI/CD, Evidently drift monitoring on Render.
+            </li>
+            <li>
+              <strong>Car Price Predictor:</strong> End-to-end regression workflow across
+              301 vehicles achieving 0.870 test R² with Lasso Regression.
+            </li>
+            <li>
+              <strong>Personal Finance Advisor Web Platform:</strong> Architected Income
+              and Intangible Assets modules with SQLite validation and savings
+              projections across two Agile sprints.
+            </li>
           </ul>
           <h3>Certifications</h3>
-          <p>Anthropic — AI Fluency: Framework &amp; Foundations</p>
+          <p>
+            Anthropic — AI Fluency: Framework &amp; Foundations, Claude with the
+            Anthropic API, Claude Code in Action, Claude 101.
+          </p>
         </div>
-        <div class="btn-container modal-actions">
-          <button class="btn btn-color-1" onclick="window.print()">Print / Save PDF</button>
-          <button class="btn btn-color-2" onclick="closeModal('cv-modal')">Close</button>
+        <div class="modal-actions">
+          <button class="pill-cta pill-cta--expand pill-cta--dark" onclick="window.print()">
+            <span>Print / Save PDF</span>
+            <span class="pill-cta__circle pill-cta__circle--orange" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+          <button class="outline-pill" onclick="closeModal('cv-modal')">Close</button>
         </div>
       </div>
     </div>
 
-    <!-- Project Details Modal -->
+    <!-- =========================================================
+         PROJECT CASE STUDY MODAL
+         ========================================================= -->
     <div id="project-modal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'project-modal')">
-      <div class="modal-card">
-        <button class="modal-close" onclick="closeModal('project-modal')" aria-label="Close modal">&times;</button>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+        <button class="modal-close" onclick="closeModal('project-modal')" aria-label="Close project modal">&times;</button>
+        <span class="eyebrow" id="project-modal-eyebrow">CASE STUDY</span>
         <h2 id="project-modal-title" class="modal-title"></h2>
         <p id="project-modal-stack" class="modal-subtitle"></p>
         <div id="project-modal-body" class="modal-body"></div>
-        <div class="btn-container modal-actions">
-          <button class="btn btn-color-2" onclick="closeModal('project-modal')">Close</button>
-        </div>
+        <div class="modal-actions" id="project-modal-actions"></div>
       </div>
     </div>
 
