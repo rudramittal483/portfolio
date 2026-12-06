@@ -10,8 +10,10 @@
 
   .about-editorial-grid,
   .capabilities-layout,
+  .experience-grid,
   .credentials-grid,
-  .project-card--featured {
+  .project-card--featured,
+  .project-card--wide {
     grid-template-columns: 1fr;
   }
 
@@ -21,6 +23,13 @@
 
   .project-card__visual {
     min-height: 240px;
+  }
+
+  .project-card--wide .project-card__visual--svg,
+  .project-card--wide .project-card__visual--screenshot {
+    min-height: 0;
+    aspect-ratio: 7 / 4;
+    height: auto;
   }
 }
 
@@ -264,6 +273,10 @@
 
   .capability-panel {
     padding: 1.2rem;
+  }
+
+  .internship-box {
+    padding: 1.25rem;
   }
 
   .cap-portrait-stage {

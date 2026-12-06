@@ -4,32 +4,32 @@ const capabilitiesData = {
   mlops: {
     num: "/ 01 / FOCUS",
     title: "MLOps & Production Serving",
-    desc: "Packaging trained models into validated FastAPI endpoints inside multi-stage Docker containers with reproducible DVC data pipelines and MLflow experiment tracking.",
-    tags: ["FastAPI", "Pydantic v2", "Uvicorn", "MLflow", "DVC + DagsHub", "Docker", "Render"],
+    desc: "Packaging trained models into validated FastAPI endpoints inside multi-stage Docker containers with reproducible DVC data pipelines, MLflow experiment tracking, GitHub Actions CI/CD, and Evidently AI drift monitoring.",
+    tags: ["FastAPI", "Pydantic v2", "Uvicorn", "MLflow", "DVC + DagsHub", "Docker", "GitHub Actions", "Evidently AI", "Render"],
   },
   ml: {
     num: "/ 02 / FOCUS",
     title: "Machine Learning & Predictive Modeling",
-    desc: "Building and tuning supervised & unsupervised models—comparing baselines with cross-validation, precision-recall optimization, and clear evaluation reports.",
-    tags: ["Python", "Scikit-learn", "XGBoost", "Linear & Lasso Regression", "Classification", "Feature Engineering"],
+    desc: "Building and tuning supervised and unsupervised models—covering classification, clustering, feature engineering, cross-validation, and linear/Lasso regression.",
+    tags: ["Python", "Scikit-learn", "XGBoost", "RandomForest", "Predictive Modelling", "Classification & Clustering", "Feature Engineering", "Linear & Lasso Regression"],
   },
   data: {
     num: "/ 03 / FOCUS",
-    title: "Data Engineering & Analytics",
-    desc: "Transforming raw structured datasets with relational schemas, distributed dataframe workflows, statistical diagnostics, and publication-ready visual diagnostics.",
-    tags: ["PostgreSQL", "MySQL", "SQLite", "PySpark", "Pandas", "NumPy", "Matplotlib / Seaborn"],
+    title: "Data Analytics & SQL Databases",
+    desc: "Structuring relational datasets and delivering analytical diagnostics across SQL databases, Pandas/NumPy pipelines, statistical analysis, reusable Excel models, and Matplotlib/Seaborn visuals.",
+    tags: ["SQL (PostgreSQL / MySQL / SQLite)", "Pandas", "NumPy", "Statistical Analysis", "Matplotlib / Seaborn", "Microsoft Excel"],
   },
   cicd: {
     num: "/ 04 / FOCUS",
-    title: "CI/CD, Drift Monitoring & LLMs",
-    desc: "Automating linting, unit testing, container publishing to GHCR, scheduled Evidently drift reports, and applying Anthropic API & Constitutional AI guardrails.",
-    tags: ["GitHub Actions", "GHCR", "Evidently AI", "Pytest & Ruff", "Anthropic API", "Constitutional AI"],
+    title: "AI, LLMs & MLOps Automation",
+    desc: "Building LLM applications with Prompt Engineering, Claude API, Claude Code, and Amazon Bedrock alongside Constitutional AI principles, GHCR CI/CD, and Evidently AI drift monitoring.",
+    tags: ["Claude API", "Claude Code", "Amazon Bedrock", "Prompt Engineering", "LLM Architecture", "Constitutional AI", "GitHub Actions", "Evidently AI"],
   },
   web: {
     num: "/ 05 / FOCUS",
-    title: "Full-Stack Web & Core Languages",
-    desc: "Delivering responsive client-server applications in Agile sprints with clean data validation, modular backend routes, and multi-language engineering fundamentals.",
-    tags: ["JavaScript", "Node.js", "Better-SQLite3", "HTML5 / CSS3", "Java", "C / C++", "C# / Scala"],
+    title: "Full-Stack Web, Languages & Tools",
+    desc: "Delivering client-server web platforms in Agile/Scrum sprints backed by OOP architecture, version-controlled Jupyter/Git workflows, and multi-language computer science fundamentals.",
+    tags: ["JavaScript", "Node.js", "SQLite", "HTML5 / CSS3", "Java", "C / C++", "Scala", "C#", "Git / GitHub", "Jupyter & VS Code", "Agile / Scrum & OOP"],
   },
 };
 
@@ -37,7 +37,7 @@ const projectData = {
   churn: {
     eyebrow: "/ 01 / CASE STUDY · MLOPS",
     title: "End-to-End Customer Churn MLOps Pipeline",
-    stack: "Python 3.14 · XGBoost · Scikit-learn · MLflow · DVC · FastAPI · Docker · Evidently · Render",
+    stack: "Python · XGBoost · Scikit-learn · MLflow · DVC + DagsHub · FastAPI · Pydantic v2 · Docker · GitHub Actions · Evidently AI · Render",
     body: `
       <p>Production-ready ML system predicting telecom customer churn and assigning actionable retention risk tiers (<code>Low</code>, <code>Medium</code>, <code>High</code>).</p>
       <h3>Benchmark Comparison (MLflow Tracked)</h3>
@@ -52,9 +52,9 @@ const projectData = {
       </table>
       <h3>Architecture &amp; Automation</h3>
       <ul>
-        <li>Reproducible Telco dataset and model artifacts versioned with DVC + DagsHub remote.</li>
-        <li>FastAPI + Pydantic v2 inference server containerized with multi-stage <code>python:3.14-slim</code> Docker image and pushed to GHCR via GitHub Actions.</li>
-        <li>Scheduled weekly Evidently drift monitoring checking data and prediction drift automatically.</li>
+        <li>Reproducible Telco dataset and model artifacts versioned with DVC + DagsHub remote and tracked in MLflow.</li>
+        <li>Validated FastAPI + Pydantic v2 inference server packaged inside multi-stage Docker containers and published to GHCR via GitHub Actions CI/CD.</li>
+        <li>Scheduled Evidently AI drift monitoring checking data and prediction drift automatically on Render.</li>
       </ul>
     `,
     links: [
@@ -71,8 +71,8 @@ const projectData = {
       <h3>Key Highlights</h3>
       <ul>
         <li>Processed and analyzed <strong>301 vehicles</strong> across year, present price, kilometers driven, fuel type, seller type, and transmission.</li>
-        <li>Encoded categorical attributes into numerical representations and evaluated models on a <strong>90/10 train-test split</strong>.</li>
-        <li>Achieved a peak test <strong>R² score of 0.870</strong> with Lasso Regression alongside actual-vs-predicted correlation scatter diagnostics.</li>
+        <li>Encoded categorical attributes (Fuel Type, Seller Type, Transmission) and evaluated models on a <strong>90/10 train-test split</strong>.</li>
+        <li>Achieved a peak test <strong>R² score of 0.870</strong> with Lasso Regression alongside Matplotlib diagnostic visualizations.</li>
       </ul>
     `,
     links: [
@@ -82,18 +82,36 @@ const projectData = {
   finance: {
     eyebrow: "/ 03 / CASE STUDY · FULL-STACK WEB",
     title: "Personal Finance Advisor Web Platform",
-    stack: "JavaScript · Node.js · Better-SQLite3 · Bcryptjs · HTML5 / CSS3 · Agile",
+    stack: "JavaScript · Node.js · SQLite · HTML5 / CSS3 · Agile / Scrum",
     body: `
       <p>Comprehensive 6-block personal finance web platform built in a cross-functional university engineering team across two Agile sprints.</p>
       <h3>Contributions &amp; Architecture</h3>
       <ul>
-        <li>Architected the <strong>Income</strong> and <strong>Intangible Assets</strong> modules with backend validation logic to guarantee clean financial inputs.</li>
-        <li>Integrated data visualization components surfacing personalized savings projections directly inside the user dashboard.</li>
-        <li>Backed persistent user records and session authentication using SQLite (<code>better-sqlite3</code>) and <code>bcryptjs</code>.</li>
+        <li>Architected the <strong>Income</strong> and <strong>Intangible Assets</strong> modules using Node.js and SQLite with backend validation logic to guarantee clean financial inputs.</li>
+        <li>Integrated visualization components surfacing personalized savings projection charts directly inside the user dashboard.</li>
+        <li>Delivered project milestones cleanly across two Agile sprints with persistent SQLite storage.</li>
       </ul>
     `,
     links: [
       { label: "GitHub Repo", url: "https://github.com/HamzaBTW/Uni-Web-Application-Personal-Financial-Assistance-", primary: true },
+    ],
+  },
+  portfolio: {
+    eyebrow: "/ 04 / CASE STUDY · PERSONAL PROJECT",
+    title: "ML & Data Science Portfolio Website",
+    stack: "HTML5 · CSS3 · Vanilla JavaScript · Responsive Layout · Vercel",
+    body: `
+      <p>Designed and deployed a responsive editorial portfolio on Vercel (<code>portfolio-seven-gamma-67.vercel.app</code>) showcasing end-to-end ML, MLOps, and full-stack builds.</p>
+      <h3>Key Features &amp; Engineering</h3>
+      <ul>
+        <li>Interactive project case-study modals with model benchmark tables and direct links to live Swagger API endpoints and GitHub repositories.</li>
+        <li>Interactive Curriculum Vitae (CV) viewer with print-to-PDF styling synchronized directly with the latest 1-page resume.</li>
+        <li>Interactive capabilities switcher, discipline rail, filterable project grid, and verifiable AI credential links.</li>
+      </ul>
+    `,
+    links: [
+      { label: "Live Portfolio", url: "https://portfolio-seven-gamma-67.vercel.app", primary: true },
+      { label: "GitHub Repo", url: "https://github.com/rudramittal483/portfolio", primary: false },
     ],
   },
 };
@@ -326,6 +344,8 @@ function initCapabilities() {
 function initProjectFilters() {
   const tabs = Array.from(document.querySelectorAll(".filter-tab"));
   const cards = Array.from(document.querySelectorAll("#projects-grid .project-card"));
+  const carCard = document.querySelector('#projects-grid .project-card[data-category="ml"]:not(.project-card--featured)');
+  const portfolioCard = document.getElementById("project-portfolio-card");
   if (!tabs.length || !cards.length) return;
 
   tabs.forEach((tab) => {
@@ -340,6 +360,8 @@ function initProjectFilters() {
         const match = filter === "all" || card.dataset.category === filter;
         card.classList.toggle("is-hidden", !match);
       });
+      if (carCard) carCard.classList.toggle("project-card--wide", filter === "ml");
+      if (portfolioCard) portfolioCard.classList.toggle("project-card--wide", filter === "all");
     });
   });
 }
